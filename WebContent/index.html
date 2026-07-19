@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Voting System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="navbar hidden" id="mainNavbar">
+    <div class="logo">
+      <span class="logo-icon">✓</span>
+      Online Voting System
+    </div>
+
+    <nav id="mainNav">
+      <button class="nav-btn voter-nav active" data-page="dashboard">Home</button>
+      <button class="nav-btn voter-nav" data-page="candidates">Candidates</button>
+      <button class="nav-btn voter-nav" data-page="instructions">Instructions</button>
+      <button class="nav-btn voter-nav" data-page="vote">Vote</button>
+
+      <button class="nav-btn admin-nav hidden active" data-page="adminDashboard">Admin Home</button>
+      <button class="nav-btn admin-nav hidden" data-page="manageCandidates">Manage Candidates</button>
+      <button class="nav-btn admin-nav hidden" data-page="manageVoters">Manage Voters</button>
+      <button class="nav-btn admin-nav hidden" data-page="results">Results</button>
+    </nav>
+
+    <div class="user-box" onclick="toggleUserMenu()">
+      <div class="avatar" id="userAvatar">JD</div>
+      <span id="userName"><span id="dashboardUserName">User</span></span>
+
+      <div class="user-menu" id="userMenu">
+        <button onclick="logout(event)">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- LOGIN -->
+    <section id="login" class="page active">
+      <div class="login-page">
+
+        <div class="login-left">
+          <div class="logo big-logo">
+            <span class="logo-icon">✓</span>
+            Online Voting System
+          </div>
+
+          <h1>Secure Online Voting Made Simple</h1>
+          <p>Cast your vote safely, quickly, and confidentially from anywhere.</p>
+
+          <img src="assets/images/voting-illustration.png" alt="Voting Illustration" class="login-hero-img">
+        </div>
+
+        <div class="card login-card">
+          <div class="login-tabs">
+            <button class="login-tab active" onclick="setLoginRole('voter', this)">Voter Login</button>
+            <button class="login-tab" onclick="setLoginRole('admin', this)">Admin Login</button>
+          </div>
+
+          <h2 id="loginTitle">Welcome Back</h2>
+          <p class="login-subtitle" id="loginSubtitle">Login to continue to your dashboard</p>
+
+          <label>Email Address</label>
+          <input id="email" type="email" placeholder="Enter your email">
+
+          <label>Password</label>
+          <input id="password" type="password" placeholder="Enter your password">
+
+          <p id="loginError" class="error-text"></p>
+
+          <button class="primary-btn full" onclick="login()">Login</button>
+
+          <p class="muted" id="loginDemo">Demo: enter any email and password</p>
+        </div>
+
+      </div>
+    </section>
+
+<!-- VOTER DASHBOARD -->
+<section id="dashboard" class="page">
+  <div class="voter-dashboard-shell">
+
+    <div class="voter-welcome-card card">
+      <div>
+        <p class="eyebrow-text">Voter Dashboard</p>
+        <h1>Welcome, <span id="dashboardUserName">User</span></h1>
+        <p>
+          Review candidate information, follow the voting instructions, and submit
+          your vote securely before the election deadline.
+        </p>
+        <button class="primary-btn" onclick="showPage('vote')">
+          <i class="fa-solid fa-check-to-slot"></i>
+          Cast Your Vote
+        </button>
+      </div>
+
+      <div class="dashboard-status-box">
+        <span>Election Status</span>
+        <strong>Open</strong>
+      </div>
+    </div>
+
+    <div class="stats-grid professional-stats">
+      <div class="card stat-card clean-stat">
+        <i class="fa-solid fa-users"></i>
+        <span>Total Candidates</span>
+        <h3 id="candidateCount">0</h3>
+      </div>
+
+      <div class="card stat-card clean-stat">
+        <i class="fa-solid fa-square-poll-vertical"></i>
+        <span>Total Votes</span>
+        <h3 id="totalVotes">1,248</h3>
+      </div>
+
+      <div class="card stat-card clean-stat">
+        <i class="fa-solid fa-user-check"></i>
+        <span>Your Vote</span>
+        <h3 id="voteStatus" class="pending">Pending</h3>
+      </div>
+
+      <div class="card stat-card clean-stat">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Election Date</span>
+        <h3 class="date">May 20, 2026</h3>
+      </div>
+    </div>
+
+    <div class="dashboard-content professional-content">
+      <div class="card info-card">
+        <h3>Voting Guidelines</h3>
+        <ul class="guideline-list">
+          <li><i class="fa-solid fa-circle-check"></i> Review all candidates before selecting.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Only one vote is allowed per voter.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Submitted votes cannot be modified.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Your vote is stored securely.</li>
+        </ul>
+      </div>
+
+      <div class="card info-card">
+        <h3>Election Progress</h3>
+        <p>Voting is currently open. Submit your vote before the deadline.</p>
+
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>Participation</span>
+            <strong>72%</strong>
+          </div>
+          <div class="progress-bar">
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <!-- CANDIDATES -->
+    <section id="candidates" class="page">
+      <h2 class="section-title">Candidates</h2>
+
+      <div class="card candidate-panel">
+        <input id="searchInput" type="text" placeholder="Search candidate..." onkeyup="renderCandidateCards()">
+        <div id="candidateCards" class="candidate-grid"></div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTIONS -->
+    <section id="instructions" class="page center-page">
+      <div class="card instructions-card">
+        <h2 class="section-title">Instructions</h2>
+
+        <div class="vote-illustration">🗳️</div>
+
+        <p class="bold-text">Please read carefully before voting.</p>
+
+        <div class="instruction-item">✓ Select only one candidate.</div>
+        <div class="instruction-item">✓ Review your selection before submitting.</div>
+        <div class="instruction-item">✓ Once submitted, your vote cannot be changed.</div>
+        <div class="instruction-item">✓ Your vote is private and secure.</div>
+
+        <button class="primary-btn" onclick="showPage('vote')">Start Voting</button>
+      </div>
+    </section>
+
+    <!-- VOTE -->
+    <section id="vote" class="page">
+      <h2 class="section-title">Cast Your Vote</h2>
+
+      <div class="evm-simple card">
+        <div class="evm-simple-header">
+          <div>
+            <h3>Electronic Voting Machine</h3>
+            <span>Ballot Unit</span>
+          </div>
+          <div class="evm-power">
+            <span></span> Ready
+          </div>
+        </div>
+
+        <div id="voteList" class="evm-candidate-list"></div>
+
+        <button class="primary-btn evm-submit" onclick="openConfirmModal()">
+          Submit Vote
+        </button>
+      </div>
+    </section>
+
+    <!-- THANK YOU -->
+    <section id="thanks" class="page center-page">
+      <div class="card thanks-card">
+        <h2>Thank You!</h2>
+        <div class="success-check">✓</div>
+        <h3>Your vote has been successfully submitted.</h3>
+        <p>Your choice has been securely recorded.</p>
+        <button class="primary-btn" onclick="showPage('dashboard')">Back to Home</button>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="adminDashboard" class="page">
+      <div class="voter-dashboard-shell">
+
+        <div class="voter-welcome-card card">
+          <div>
+            <p class="eyebrow-text">Administrator Console</p>
+            <h1>Admin Dashboard</h1>
+            <p>
+              Manage candidates, monitor election activity, control voting status,
+              and view real-time election results from one central dashboard.
+            </p>
+            <button class="primary-btn" onclick="showPage('results')">
+              <i class="fa-solid fa-chart-column"></i>
+              View Live Results
+            </button>
+          </div>
+
+          <div class="dashboard-status-box">
+            <span>Election Status</span>
+            <strong id="electionStatus">Open</strong>
+          </div>
+        </div>
+
+        <h2 class="section-title">Admin Overview</h2>
+
+        <div class="stats-grid professional-stats">
+          <div class="card stat-card clean-stat">
+            <i class="fa-solid fa-users"></i>
+            <span>Total Voters</span>
+            <h3>2,500</h3>
+          </div>
+
+          <div class="card stat-card clean-stat">
+            <i class="fa-solid fa-user-tie"></i>
+            <span>Candidates</span>
+            <h3 id="adminCandidateCount">0</h3>
+          </div>
+
+          <div class="card stat-card clean-stat">
+            <i class="fa-solid fa-square-poll-vertical"></i>
+            <span>Votes Submitted</span>
+            <h3>1,248</h3>
+          </div>
+
+          <div class="card stat-card clean-stat">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>System Status</span>
+            <h3 class="submitted">Secure</h3>
+          </div>
+        </div>
+
+        <div class="dashboard-content professional-content">
+          <div class="card info-card">
+            <h3>Management Actions</h3>
+            <ul class="guideline-list admin-action-list">
+              <li onclick="showPage('manageCandidates')">
+                <i class="fa-solid fa-user-plus"></i>
+                Manage candidate nominations and approvals
+              </li>
+              <li onclick="showPage('manageVoters')">
+                <i class="fa-solid fa-id-card"></i>
+                Review registered voter information
+              </li>
+              <li onclick="showPage('results')">
+                <i class="fa-solid fa-chart-line"></i>
+                View live vote count and winner
+              </li>
+            </ul>
+          </div>
+
+          <div class="card info-card">
+            <h3>Election Control</h3>
+            <p>
+              Voting is currently open. Use the control below to close or reopen
+              the election based on the official voting schedule.
+            </p>
+
+            <button class="primary-btn" onclick="toggleElectionStatus()">
+              <i class="fa-solid fa-power-off"></i>
+              Close / Open Voting
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MANAGE CANDIDATES -->
+  <section id="manageCandidates" class="page">
+    <h2 class="section-title">Manage Candidates</h2>
+
+    <div class="manage-candidate-layout">
+      <div class="card candidate-form-card">
+        <h3>Add Candidate</h3>
+        <p>Register approved candidates for the active election.</p>
+
+        <input type="number" id="candidateVoterId" placeholder="Voter ID">
+        <input type="number" id="candidateElectionId" placeholder="Election ID">
+        <input type="number" id="candidatePositionId" placeholder="Position ID">
+        <input type="text" id="candidateManifesto" placeholder="Manifesto">
+
+        <button onclick="addCandidate()">
+          <i class="fa-solid fa-user-plus"></i>
+          Add Candidate
+        </button>
+      </div>
+
+      <div class="card candidate-list-card">
+        <h3>Candidate List</h3>
+        <div id="adminCandidateList" class="admin-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANAGE VOTERS -->
+  <section id="manageVoters" class="page">
+    <h2 class="section-title">Manage Voters</h2>
+
+    <div class="manage-candidate-layout">
+      <div class="card candidate-form-card">
+        <h3>Add Voter</h3>
+        <p>Register eligible voters for the election.</p>
+
+        <input type="text" id="voterName" placeholder="Voter Name">
+        <input type="email" id="voterEmail" placeholder="Email Address">
+        <input type="text" id="voterDepartment" placeholder="Department">
+        <input type="password" id="voterPassword" placeholder="Password">
+
+        <button onclick="addVoter()">
+          <i class="fa-solid fa-user-plus"></i>
+          Add Voter
+        </button>
+      </div>
+
+      <div class="card candidate-list-card">
+        <h3>Voter List</h3>
+        <div id="adminVoterList" class="admin-list"></div>
+      </div>
+    </div>
+  </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="page">
+      <h2 class="section-title">Election Results</h2>
+
+      <div class="card admin-panel">
+        <div id="resultsList" class="results-list"></div>
+
+        <button class="primary-btn export-btn" onclick="alert('Results exported successfully!')">
+          Export Results
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Online Voting System. All rights reserved.
+  </footer>
+
+</div>
+
+<div id="confirmModal" class="modal">
+  <div class="modal-box">
+    <h3>Confirm Your Vote</h3>
+    <p id="confirmText"></p>
+
+    <div class="modal-actions">
+      <button class="secondary-btn" onclick="closeConfirmModal()">Cancel</button>
+      <button class="primary-btn" onclick="submitVote()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

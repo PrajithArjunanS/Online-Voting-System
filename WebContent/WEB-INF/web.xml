@@ -1,0 +1,115 @@
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.onlinevotingsystem.LoginServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>com.onlinevotingsystem.LogoutServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>CandidateServlet</servlet-name>
+        <servlet-class>com.onlinevotingsystem.CandidateServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>CandidateServlet</servlet-name>
+        <url-pattern>/candidates</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>CandidateManageServlet</servlet-name>
+        <servlet-class>com.onlinevotingsystem.CandidateManageServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>CandidateManageServlet</servlet-name>
+        <url-pattern>/manageCandidate</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AddCandidateServlet</servlet-name>
+        <servlet-class>com.onlinevotingsystem.AddCandidateServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AddCandidateServlet</servlet-name>
+        <url-pattern>/addCandidate</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DeleteCandidateServlet</servlet-name>
+        <servlet-class>com.onlinevotingsystem.DeleteCandidateServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>DeleteCandidateServlet</servlet-name>
+        <url-pattern>/deleteCandidate</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>VoteServlet</servlet-name>
+        <servlet-class>com.onlinevotingsystem.VoteServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>VoteServlet</servlet-name>
+        <url-pattern>/vote</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ResultServlet</servlet-name>
+        <servlet-class>com.onlinevotingsystem.ResultServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ResultServlet</servlet-name>
+        <url-pattern>/results</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>VoterServlet</servlet-name>
+        <servlet-class>com.onlinevotingsystem.VoterServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>VoterServlet</servlet-name>
+        <url-pattern>/voters</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AddVoterServlet</servlet-name>
+        <servlet-class>com.onlinevotingsystem.AddVoterServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AddVoterServlet</servlet-name>
+        <url-pattern>/addVoter</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DeleteVoterServlet</servlet-name>
+        <servlet-class>com.onlinevotingsystem.DeleteVoterServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>DeleteVoterServlet</servlet-name>
+        <url-pattern>/deleteVoter</url-pattern>
+    </servlet-mapping>
+</web-app>
